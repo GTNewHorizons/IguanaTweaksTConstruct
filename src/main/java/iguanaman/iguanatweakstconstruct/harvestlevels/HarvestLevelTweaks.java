@@ -126,6 +126,13 @@ public final class HarvestLevelTweaks {
             // cycle through all toolclasses. usually this'll either be pickaxe, shovel or axe. But mods could add items
             // with multiple.
             for (String toolClass : item.getToolClasses(tmp)) {
+                // Terra Shatterer scales with mana. The Scorching Pickaxe always reports level 100.
+                if ("pickaxe".equals(toolClass)) {
+                    String id = Item.itemRegistry.getNameForObject(item);
+                    if ("Botania:terraPick".equals(id) || "HardcoreEnderExpansion:schorching_pickaxe".equals(id)) {
+                        continue;
+                    }
+                }
                 // adapt harvest levels
                 int old = item.getHarvestLevel(tmp, toolClass);
                 // wood/gold tool unchanged
